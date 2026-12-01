@@ -1,9 +1,17 @@
 import axios from 'axios';
 
+// URL de base : configurable via VITE_API_URL.
+// En dev, on passe par le proxy Vite (/api -> http://localhost:5000).
+const baseURL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV
+    ? '/api'
+    : 'https://family-tree-backend-m8m1.onrender.com/api');
+
 // Créez une instance d'axios
 const axiosInstance = axios.create({
-  baseURL: 'https://family-tree-backend-m8m1.onrender.com/api', // URL de base de votre API
-  timeout: 5000, // Augmenter le délai d'attente pour les requêtes
+  baseURL,
+  timeout: 15000, // Augmenter le délai d'attente pour les requêtes
   headers: {
     'Content-Type': 'application/json',
   },

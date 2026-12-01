@@ -126,14 +126,14 @@ const Login = () => {
                         <button
                           type="button"
                           className="btn btn-google btn-user btn-block"
-                          onClick={() => window.location.href = `${process.env.REACT_APP_BACKEND_URL}/auth/google`}
+                          onClick={() => window.location.href = `${import.meta.env.VITE_BACKEND_URL}/auth/google`}
                         >
                           <FontAwesomeIcon icon={faGoogle} className="fa-fw" /> Se connecter avec Google
                         </button>
                         <button
                           type="button"
                           className="btn btn-facebook btn-user btn-block"
-                          onClick={() => window.location.href = `${process.env.REACT_APP_BACKEND_URL}/auth/facebook`}
+                          onClick={() => window.location.href = `${import.meta.env.VITE_BACKEND_URL}/auth/facebook`}
                         >
                           <FontAwesomeIcon icon={faFacebookF} className="fa-fw" /> Se connecter avec Facebook
                         </button>
