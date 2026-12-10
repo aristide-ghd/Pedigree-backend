@@ -22,7 +22,7 @@ const newFamilySchema = Joi.object({
         'string.base': 'Votre village est requis pour plus de précision',
     }),
     _id: Joi.string().allow('', null),
-}).unknown(true);
+});
 
 exports.registerSchema = Joi.object({
     nom: Joi.string().required().messages({
@@ -59,7 +59,7 @@ exports.registerSchema = Joi.object({
     idFamille: Joi.string().allow('', null),
     newFamille: newFamilySchema,
     fam_exist: Joi.boolean(),
-}).unknown(true);
+});
 
 exports.loginSchema = Joi.object({
     email: Joi.string().email().required().messages({
