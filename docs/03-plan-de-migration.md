@@ -40,14 +40,14 @@ main
 
 ### Phase A — Squelette des couches
 
-- [ ] Créer `src/app.js` (config Express, sans `listen`) et `src/server.js` (bootstrap).
+- [ ] Créer `src/app.js` (config Express, sans `listen`) et `server.js` (bootstrap, à la racine).
 - [ ] Créer les dossiers de couches + barrels `index.js` :
       `config`, `constants`, `errors`, `routes`, `middlewares`, `validators`,
       `controllers`, `services`, `rules`, `helpers`, `builders`, `views`,
       `repositories`, `utils`, `integrations`.
 - [ ] `src/config/env.js` : validation Joi des variables d'environnement.
 - [ ] `src/config/db.js` : connexion Mongoose.
-- [ ] Adapter `server/package.json` : `start`/`dev` → `node src/server.js`.
+- [ ] Adapter `package.json` (racine) : `start`/`dev` → `node server.js`.
 
 ### Phase B — Constantes, erreurs, modèles
 

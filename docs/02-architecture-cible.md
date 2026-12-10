@@ -16,7 +16,7 @@ La description générale parle de Prisma/PostgreSQL et Joi. Pour ce dépôt :
   qui importe un modèle Mongoose ; les `views/` sont des objets de projection `select`.
 - **Joi** pour `validators/` (Yup sera retiré progressivement).
 - L'entrée applicative est séparée : `src/app.js` (configuration Express, testable) et
-  `src/server.js` (bootstrap : connexion DB + `listen`).
+  `server.js` à la racine (bootstrap : connexion DB + `listen`), `src/app.js` (config Express).
 
 ## Couches et responsabilités
 
@@ -184,10 +184,10 @@ Si une réponse touche plusieurs couches, un fichier mélange probablement des r
 ## Arborescence cible du serveur
 
 ```
-server/
+Pedigree-backend/                # racine du dépôt = racine du backend
+├── server.js                      # bootstrap : connectDB() + app.listen()
 ├── src/
 │   ├── app.js                      # configure Express (exportable, testable)
-│   ├── server.js                   # bootstrap : connectDB() + app.listen()
 │   ├── config/
 │   │   ├── index.js                # barrel
 │   │   ├── env.js                  # validation Joi des variables d'env
@@ -196,7 +196,8 @@ server/
 │   │   ├── index.js
 │   │   ├── http-status.js
 │   │   ├── roles.js
-│   │   └── messages.js
+│   │   ├── messages.js
+│   │   └── sexe.js
 │   ├── errors/
 │   │   ├── index.js
 │   │   ├── app.error.js            # AppError
@@ -249,7 +250,7 @@ server/
 │   │   └── string.js
 │   └── integrations/               # vide au départ (email, paiement…)
 │
-└── package.json                    # start → node src/server.js
+└── package.json                    # start → node server.js
 ```
 
 ## Flux d'une requête (exemple : inscription)
