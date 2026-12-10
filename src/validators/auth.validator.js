@@ -1,4 +1,5 @@
 const Joi = require('joi');
+const { SEXES } = require('../constants');
 
 const newFamilySchema = Joi.object({
     family_name: Joi.string().required().messages({
@@ -41,9 +42,9 @@ exports.registerSchema = Joi.object({
         'string.empty': "L'email est requis",
         'string.base': "L'email est requis",
     }),
-    sexe: Joi.string().valid('Masculin', 'Feminin').messages({
-        'any.only': 'Le genre doit être Masculin ou Feminin',
-        'string.base': 'Le genre doit être Masculin ou Feminin',
+    sexe: Joi.string().valid(...SEXES).messages({
+        'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
+        'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
     }),
     date_de_naissance: Joi.date().required().messages({
         'any.required': 'La date de naissance est requise',
