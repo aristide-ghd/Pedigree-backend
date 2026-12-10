@@ -4,7 +4,7 @@ const { HTTP_STATUS, MESSAGES } = require('../constants');
 /**
  * Convertit les erreurs techniques connues en erreurs applicatives.
  */
-const normalizeError = (err) => {
+exports.normalizeError = (err) => {
     if (err instanceof AppError) {
         return err;
     }
@@ -23,6 +23,4 @@ const normalizeError = (err) => {
 /**
  * Middleware qui normalise l'erreur avant de la passer au handler.
  */
-const errorNormalizer = (err, req, res, next) => next(normalizeError(err));
-
-module.exports = { normalizeError, errorNormalizer };
+exports.errorNormalizer = (err, req, res, next) => next(exports.normalizeError(err));

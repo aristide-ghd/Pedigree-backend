@@ -3,7 +3,7 @@ const { Family } = require('../models');
 /**
  * Rattache le propriétaire à une famille identifiée par son nom et sa localisation.
  */
-const setFamilyCreator = (family, creatorId) =>
+exports.setFamilyCreator = (family, creatorId) =>
     Family.updateOne(
         {
             family_name: family.family_name,
@@ -13,5 +13,3 @@ const setFamilyCreator = (family, creatorId) =>
         },
         { $set: { id_creator: creatorId } }
     );
-
-module.exports = { setFamilyCreator };

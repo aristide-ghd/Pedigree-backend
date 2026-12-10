@@ -1,3 +1,1 @@
-module.exports = {
-    ...require('./auth.service'),
-};
+Object.assign(exports, require('./auth.service'));

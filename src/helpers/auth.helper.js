@@ -6,7 +6,7 @@ const utils = require('../utils');
 /**
  * Prépare les données d'inscription : normalisation, hash, rôle et famille.
  */
-const prepareRegistration = async (data) => {
+exports.prepareRegistration = async (data) => {
     const famOwner = !data.fam_exist;
     const idFamille = famOwner ? data.newFamille && data.newFamille._id : data.idFamille;
 
@@ -30,7 +30,7 @@ const prepareRegistration = async (data) => {
 /**
  * Rattache l'utilisateur créé comme propriétaire de sa famille si nécessaire.
  */
-const finalizeRegistration = async (plan, user) => {
+exports.finalizeRegistration = async (plan, user) => {
     if (plan.fam_owner && plan.familyPayload) {
         await repositories.setFamilyCreator(plan.familyPayload, user._id);
     }
@@ -40,7 +40,7 @@ const finalizeRegistration = async (plan, user) => {
 /**
  * Construit la réponse d'authentification à partir de l'utilisateur trouvé.
  */
-const buildAuthResponse = (user) => {
+exports.buildAuthResponse = (user) => {
     const publicUser = builders.buildPublicUser(user);
     const data = utils.generateToken(publicUser);
 
@@ -51,5 +51,3 @@ const buildAuthResponse = (user) => {
         fam_owner: user.role === ROLES.ADMIN,
     };
 };
-
-module.exports = { prepareRegistration, finalizeRegistration, buildAuthResponse };

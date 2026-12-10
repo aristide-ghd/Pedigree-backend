@@ -1,4 +1,1 @@
-module.exports = {
-    ...require('./app.error'),
-    ...require('./auth.errors'),
-};
+Object.assign(exports, require('./app.error'), require('./auth.errors'));

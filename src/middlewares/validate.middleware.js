@@ -4,7 +4,7 @@ const { HTTP_STATUS, MESSAGES } = require('../constants');
 /**
  * Valide une partie de la requête avec le schéma Joi fourni.
  */
-const validate = (schema, source = 'body') => (req, res, next) => {
+exports.validate = (schema, source = 'body') => (req, res, next) => {
     const { error, value } = schema.validate(req[source], {
         abortEarly: false,
         stripUnknown: false,
@@ -18,5 +18,3 @@ const validate = (schema, source = 'body') => (req, res, next) => {
     req[source] = value;
     return next();
 };
-
-module.exports = { validate };

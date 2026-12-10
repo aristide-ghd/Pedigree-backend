@@ -8,7 +8,7 @@ const views = require('../views');
 /**
  * Inscrit un utilisateur et renvoie le propriétaire de famille éventuel.
  */
-const registerUser = async (data) => {
+exports.registerUser = async (data) => {
     const plan = await helpers.prepareRegistration(data);
     const user = await repositories.createUser(plan.userPayload, views.USER_PRIVATE_VIEW);
     await helpers.finalizeRegistration(plan, user);
@@ -19,7 +19,7 @@ const registerUser = async (data) => {
 /**
  * Authentifie un utilisateur et renvoie son jeton.
  */
-const loginUser = async (credentials) => {
+exports.loginUser = async (credentials) => {
     const user = await repositories.findUserByEmail(credentials.email, views.USER_AUTH_VIEW);
     rules.ensureUserExists(user);
 
@@ -31,5 +31,3 @@ const loginUser = async (credentials) => {
 
     return helpers.buildAuthResponse(user);
 };
-
-module.exports = { registerUser, loginUser };

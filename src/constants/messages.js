@@ -1,4 +1,4 @@
-const MESSAGES = {
+exports.MESSAGES = {
     AUTH: {
         REGISTERED: 'Utilisateur enregistré avec succès',
         LOGGED_IN: 'Connexion réussie',
@@ -14,5 +14,3 @@ const MESSAGES = {
         VALIDATION_ERROR: 'Données invalides',
     },
 };
-
-module.exports = { MESSAGES };
