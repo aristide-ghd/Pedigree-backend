@@ -47,7 +47,7 @@ main
       `repositories`, `utils`, `integrations`.
 - [ ] `src/config/env.js` : validation Joi des variables d'environnement.
 - [ ] `src/config/db.js` : connexion Mongoose.
-- [ ] Adapter `server/package.json` : `start`/`dev` → `node src/server.js`.
+- [ ] Adapter `package.json` (racine) : `start`/`dev` → `node src/server.js`.
 
 ### Phase B — Constantes, erreurs, modèles
 
