@@ -8,7 +8,7 @@ const newFamilySchema = Joi.object({
     _id: Joi.string().allow('', null),
 }).unknown(true);
 
-const registerSchema = Joi.object({
+exports.registerSchema = Joi.object({
     nom: Joi.string().required(),
     prenom: Joi.string().required(),
     email: Joi.string().email().required(),
@@ -20,9 +20,7 @@ const registerSchema = Joi.object({
     fam_exist: Joi.boolean(),
 }).unknown(true);
 
-const loginSchema = Joi.object({
+exports.loginSchema = Joi.object({
     email: Joi.string().email().required(),
     mot_de_passe: Joi.string().required(),
 });
-
-module.exports = { registerSchema, loginSchema };
