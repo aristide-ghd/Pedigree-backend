@@ -196,7 +196,8 @@ Pedigree-backend/                # racine du dépôt = racine du backend
 │   │   ├── index.js
 │   │   ├── http-status.js
 │   │   ├── roles.js
-│   │   └── messages.js
+│   │   ├── messages.js
+│   │   └── sexe.js
 │   ├── errors/
 │   │   ├── index.js
 │   │   ├── app.error.js            # AppError
