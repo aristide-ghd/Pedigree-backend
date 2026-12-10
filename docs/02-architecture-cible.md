@@ -184,7 +184,7 @@ Si une réponse touche plusieurs couches, un fichier mélange probablement des r
 ## Arborescence cible du serveur
 
 ```
-server/
+Pedigree-backend/                # racine du dépôt = racine du backend
 ├── src/
 │   ├── app.js                      # configure Express (exportable, testable)
 │   ├── server.js                   # bootstrap : connectDB() + app.listen()
