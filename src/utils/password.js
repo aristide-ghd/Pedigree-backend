@@ -1,11 +1,7 @@
 const argon2 = require('argon2');
 
-/**
- * Hache un mot de passe en clair avec Argon2id.
- */
-exports.hashPassword = (plain) => argon2.hash(plain, { type: argon2.argon2id });
+/** Hachage et vérification des mots de passe (argon2). */
 
-/**
- * Compare un mot de passe en clair à son hash Argon2id.
- */
-exports.comparePassword = (plain, hash) => argon2.verify(hash, plain);
+exports.hash = (plainPassword) => argon2.hash(plainPassword);
+
+exports.verify = (plainPassword, passwordHash) => argon2.verify(passwordHash, plainPassword);

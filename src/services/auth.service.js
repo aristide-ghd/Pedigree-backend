@@ -23,10 +23,7 @@ exports.loginUser = async (credentials) => {
     const user = await repositories.findUserByEmail(credentials.email, views.USER_AUTH_VIEW);
     rules.ensureUserExists(user);
 
-    const isPasswordValid = await utils.comparePassword(
-        credentials.mot_de_passe,
-        user.mot_de_passe
-    );
+    const isPasswordValid = await utils.verify(credentials.mot_de_passe, user.mot_de_passe);
     rules.ensurePasswordMatches(isPasswordValid);
 
     return helpers.buildAuthResponse(user);

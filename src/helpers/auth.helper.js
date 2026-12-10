@@ -16,7 +16,7 @@ exports.prepareRegistration = async (data) => {
         email: data.email,
         role: famOwner ? ROLES.ADMIN : ROLES.USER,
         sexe: data.sexe,
-        mot_de_passe: await utils.hashPassword(data.mot_de_passe),
+        mot_de_passe: await utils.hash(data.mot_de_passe),
         date_de_naissance: data.date_de_naissance,
         id_famille: idFamille,
     });
