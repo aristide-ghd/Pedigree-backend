@@ -9,7 +9,9 @@ exports.authMiddleware = (req, res, next) => {
     const header = req.header('Authorization');
 
     if (!header || !header.startsWith('Bearer ')) {
-        return next(new AppError(MESSAGES.AUTH.UNAUTHORIZED, HTTP_STATUS.UNAUTHORIZED, 'AUTH_UNAUTHORIZED'));
+        return next(
+            new AppError(MESSAGES.AUTH.UNAUTHORIZED, HTTP_STATUS.UNAUTHORIZED, 'AUTH_UNAUTHORIZED')
+        );
     }
 
     try {
@@ -17,6 +19,12 @@ exports.authMiddleware = (req, res, next) => {
         req.user = jwt.verify(token, process.env.JWT_SECRET);
         return next();
     } catch (err) {
-        return next(new AppError(MESSAGES.AUTH.INVALID_TOKEN, HTTP_STATUS.UNAUTHORIZED, 'AUTH_INVALID_TOKEN'));
+        return next(
+            new AppError(
+                MESSAGES.AUTH.INVALID_TOKEN,
+                HTTP_STATUS.UNAUTHORIZED,
+                'AUTH_INVALID_TOKEN'
+            )
+        );
     }
 };
