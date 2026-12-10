@@ -1,0 +1,1 @@
+exports.SEXES = ['Masculin', 'Feminin'];
