@@ -2,14 +2,14 @@
   "name": "pedigree-backend",
   "version": "1.0.0",
   "private": true,
-  "main": "src/server.js",
+  "main": "server.js",
   "scripts": {
     "install:all": "npm install && npm --prefix client install",
     "dev": "concurrently -k -n server,client -c blue,green \"npm run dev:server\" \"npm run dev:client\"",
     "start": "concurrently -k -n server,client -c blue,green \"npm run start:server\" \"npm run start:client\"",
-    "dev:server": "nodemon src/server.js",
+    "dev:server": "nodemon server.js",
     "dev:client": "npm --prefix client run dev",
-    "start:server": "node src/server.js",
+    "start:server": "node server.js",
     "start:client": "npm --prefix client run start",
     "build": "npm --prefix client run build",
     "test": "echo \"Error: no test specified\" && exit 1"
