@@ -5,7 +5,7 @@ const { HTTP_STATUS, MESSAGES } = require('../constants');
 /**
  * Vérifie le jeton JWT et attache l'identité décodée à la requête.
  */
-const authMiddleware = (req, res, next) => {
+exports.authMiddleware = (req, res, next) => {
     const header = req.header('Authorization');
 
     if (!header || !header.startsWith('Bearer ')) {
@@ -20,5 +20,3 @@ const authMiddleware = (req, res, next) => {
         return next(new AppError(MESSAGES.AUTH.INVALID_TOKEN, HTTP_STATUS.UNAUTHORIZED, 'AUTH_INVALID_TOKEN'));
     }
 };
-
-module.exports = { authMiddleware };

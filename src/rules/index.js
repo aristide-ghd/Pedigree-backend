@@ -1,4 +1,5 @@
-module.exports = {
-    ...require('./auth.userExists.rule'),
-    ...require('./auth.passwordMatches.rule'),
-};
+Object.assign(
+    exports,
+    require('./auth.userExists.rule'),
+    require('./auth.passwordMatches.rule')
+);

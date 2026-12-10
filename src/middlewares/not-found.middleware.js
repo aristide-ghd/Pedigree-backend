@@ -4,7 +4,7 @@ const { HTTP_STATUS, MESSAGES } = require('../constants');
 /**
  * Renvoie une erreur 404 pour toute route non reconnue.
  */
-const notFound = (req, res, next) =>
+exports.notFound = (req, res, next) =>
     next(
         new AppError(
             `${MESSAGES.COMMON.NOT_FOUND} : ${req.originalUrl}`,
@@ -12,5 +12,3 @@ const notFound = (req, res, next) =>
             'NOT_FOUND'
         )
     );
-
-module.exports = { notFound };

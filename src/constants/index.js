@@ -1,6 +1,7 @@
-module.exports = {
-    ...require('./http-status'),
-    ...require('./roles'),
-    ...require('./messages'),
-    ...require('./sexe'),
-};
+Object.assign(
+    exports,
+    require('./http-status'),
+    require('./roles'),
+    require('./messages'),
+    require('./sexe')
+);

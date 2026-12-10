@@ -1,3 +1,1 @@
-module.exports = {
-    ...require('./auth.helper'),
-};
+Object.assign(exports, require('./auth.helper'));

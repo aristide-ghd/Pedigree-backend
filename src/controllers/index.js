@@ -1,3 +1,1 @@
-module.exports = {
-    ...require('./auth.controller'),
-};
+Object.assign(exports, require('./auth.controller'));
