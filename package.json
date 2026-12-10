@@ -12,7 +12,9 @@
     "start:server": "node server.js",
     "start:client": "npm --prefix client run start",
     "build": "npm --prefix client run build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write \"src/**/*.js\" \"server.js\"",
+    "format:check": "prettier --check \"src/**/*.js\" \"server.js\""
   },
   "keywords": [],
   "author": "",
@@ -31,6 +33,7 @@
     "yup": "^1.4.0"
   },
   "devDependencies": {
-    "concurrently": "^9.1.2"
+    "concurrently": "^9.1.2",
+    "prettier": "^3.10.2"
   }
 }

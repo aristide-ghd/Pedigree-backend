@@ -6,7 +6,7 @@ exports.MESSAGES = {
         PASSWORD_INVALID: 'Mot de passe incorrect',
         EMAIL_EXISTS: 'Cet e-mail existe déjà',
         INVALID_TOKEN: 'Jeton invalide',
-        UNAUTHORIZED: "Accès refusé. Aucun jeton valide fourni",
+        UNAUTHORIZED: 'Accès refusé. Aucun jeton valide fourni',
     },
     COMMON: {
         INTERNAL_ERROR: 'Erreur interne du serveur',

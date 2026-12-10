@@ -14,7 +14,11 @@ exports.normalizeError = (err) => {
     }
 
     if (err && (err.name === 'JsonWebTokenError' || err.name === 'TokenExpiredError')) {
-        return new AppError(MESSAGES.AUTH.INVALID_TOKEN, HTTP_STATUS.UNAUTHORIZED, 'AUTH_INVALID_TOKEN');
+        return new AppError(
+            MESSAGES.AUTH.INVALID_TOKEN,
+            HTTP_STATUS.UNAUTHORIZED,
+            'AUTH_INVALID_TOKEN'
+        );
     }
 
     return err;

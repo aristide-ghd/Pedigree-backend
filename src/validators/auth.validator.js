@@ -42,10 +42,12 @@ exports.registerSchema = Joi.object({
         'string.empty': "L'email est requis",
         'string.base': "L'email est requis",
     }),
-    sexe: Joi.string().valid(...SEXES).messages({
-        'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
-        'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
-    }),
+    sexe: Joi.string()
+        .valid(...SEXES)
+        .messages({
+            'any.only': `Le genre doit être ${SEXES.join(' ou ')}`,
+            'string.base': `Le genre doit être ${SEXES.join(' ou ')}`,
+        }),
     date_de_naissance: Joi.date().required().messages({
         'any.required': 'La date de naissance est requise',
         'date.base': 'La date de naissance est invalide',

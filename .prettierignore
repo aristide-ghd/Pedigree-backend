@@ -1,0 +1,5 @@
+node_modules/
+client/
+docs/
+api_doc
+package-lock.json
