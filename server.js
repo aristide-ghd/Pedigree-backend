@@ -1,6 +1,6 @@
 require('dotenv').config();
-const app = require('./app');
-const { env, connectDB } = require('./config');
+const app = require('./src/app');
+const { env, connectDB } = require('./src/config');
 
 /**
  * Démarre le serveur après connexion à la base de données.
