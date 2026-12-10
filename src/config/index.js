@@ -1,4 +1,2 @@
-module.exports = {
-    env: require('./env'),
-    connectDB: require('./db').connectDB,
-};
+exports.env = require('./env');
+exports.connectDB = require('./db').connectDB;
