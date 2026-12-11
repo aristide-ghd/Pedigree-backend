@@ -1,8 +1,17 @@
-Object.assign(
-    exports,
-    require('./validate.middleware'),
-    require('./error-normalizer.middleware'),
-    require('./error-handler.middleware'),
-    require('./not-found.middleware'),
-    require('./auth.middleware')
-);
+/**
+ * Réexporte tous les middlewares de l'application.
+ */
+
+const validateMiddleware = require('./validate.middleware');
+const errorNormalizerMiddleware = require('./error-normalizer.middleware');
+const errorHandlerMiddleware = require('./error-handler.middleware');
+const notFoundMiddleware = require('./not-found.middleware');
+const authMiddleware = require('./auth.middleware');
+
+module.exports = {
+    ...validateMiddleware,
+    ...errorNormalizerMiddleware,
+    ...errorHandlerMiddleware,
+    ...notFoundMiddleware,
+    ...authMiddleware,
+};
