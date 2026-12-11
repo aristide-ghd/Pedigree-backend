@@ -1,1 +1,9 @@
-Object.assign(exports, require('./auth.controller'));
+/**
+ * Réexporte tous les contrôleurs de l'application.
+ */
+
+const authController = require('./auth.controller');
+
+module.exports = {
+    ...authController,
+};

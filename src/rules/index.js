@@ -1,1 +1,11 @@
-Object.assign(exports, require('./auth.userExists.rule'), require('./auth.passwordMatches.rule'));
+/**
+ * Réexporte toutes les règles de l'application.
+ */
+
+const userExistsRule = require('./auth.userExists.rule');
+const passwordMatchesRule = require('./auth.passwordMatches.rule');
+
+module.exports = {
+    ...userExistsRule,
+    ...passwordMatchesRule,
+};
